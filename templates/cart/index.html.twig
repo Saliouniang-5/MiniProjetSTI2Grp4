@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon Panier{% endblock %}
+
+{% block body %}
+<h1>Mon panier</h1>
+
+{% if items is empty %}
+    <p>Votre panier est vide.</p>
+{% else %}
+    <form method="post" action="{{ path('app_cart_checkout') }}">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Produit</th>
+                    <th>Quantité</th>
+                    <th>Prix unitaire</th>
+                    <th>Total</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                    <tr>
+                        <td>{{ item.produit.nom }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>{{ item.produit.prix|number_format(2, ',', ' ') }} €</td>
+                        <td>{{ (item.produit.prix * item.quantity)|number_format(2, ',', ' ') }} €</td>
+                        <td>
+                            <a href="{{ path('cart_remove', {'id': item.produit.id}) }}" class="btn btn-danger btn-sm"
+                               onclick="return confirm('Supprimer ce produit du panier ?');">
+                                🗑 Supprimer
+                            </a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <p><strong>Total :</strong> {{ total|number_format(2, ',', ' ') }} €</p>
+
+        <button type="submit" class="btn btn-success">Valider l'achat</button>
+    </form>
+{% endif %}
+
+{% endblock %}
